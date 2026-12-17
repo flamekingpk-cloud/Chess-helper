@@ -16,6 +16,8 @@ jobs:
       - name: Run unit tests
         run: cargo test
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
       - name: Build Android Binary
         run: |
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
